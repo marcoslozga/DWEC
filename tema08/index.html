@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inscripción · Marcos Lozano Gálvez</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <nav class="navbar bg-primary" data-bs-theme="dark">
+    <div class="container">
+      <span class="navbar-brand"><i class="bi bi-person-circle" aria-hidden="true"></i> Marcos Lozano Gálvez</span>
+      <span class="navbar-text">Tarea 8 · DWEC</span>
+    </div>
+  </nav>
+
+  <header class="bg-body-tertiary border-bottom py-4 mb-4">
+    <div class="container">
+      <h1 class="h2 mb-1">Jornadas de Desarrollo Web 2026</h1>
+      <p class="lead mb-0 text-body-secondary">Formulario de inscripción. Los campos con * son obligatorios.</p>
+    </div>
+  </header>
+
+  <main class="container mb-5">
+    <div class="row g-4">
+      <div class="col-12 col-lg-7">
+        <section class="card shadow-sm" aria-labelledby="tituloFormulario">
+          <div class="card-body">
+            <h2 id="tituloFormulario" class="h4">Inscríbete a las jornadas</h2>
+            <p class="text-body-secondary">Completa tus datos y elige las actividades.</p>
+
+            <form id="inscripcion" action="recibido.html" method="get" novalidate>
+              <fieldset class="mb-4">
+                <legend class="fs-5 border-bottom pb-1">Tus datos</legend>
+
+                <div class="mb-3">
+                  <label for="nombre" class="form-label">Nombre y apellidos *</label>
+                  <input type="text" id="nombre" name="nombre" class="form-control" autocomplete="name"
+                         required minlength="3" maxlength="60" pattern="[A-Za-zÁÉÍÓÚÜáéíóúüÑñ\- ]+"
+                         title="Escribe entre 3 y 60 caracteres: letras, espacios y guiones.">
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="row">
+                  <div class="col-12 col-md-6">
+                    <div class="mb-3">
+                      <label for="email" class="form-label">Correo electrónico *</label>
+                      <input type="email" id="email" name="email" class="form-control" autocomplete="email" required>
+                      <div class="invalid-feedback"></div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="mb-3">
+                      <label for="email2" class="form-label">Repite el correo *</label>
+                      <input type="email" id="email2" class="form-control" autocomplete="off" required>
+                      <div class="invalid-feedback"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-12 col-md-6">
+                    <div class="mb-3">
+                      <label for="telefono" class="form-label">Teléfono</label>
+                      <input type="tel" id="telefono" name="telefono" class="form-control" autocomplete="tel"
+                             pattern="[0-9]{9}" title="Si lo rellenas, escribe exactamente nueve cifras.">
+                      <div class="invalid-feedback"></div>
+                    </div>
+                  </div>
+                  <div class="col-12 col-md-6">
+                    <div class="mb-3">
+                      <label for="nacimiento" class="form-label">Fecha de nacimiento *</label>
+                      <input type="date" id="nacimiento" name="nacimiento" class="form-control" autocomplete="bday"
+                             required min="1940-01-01" max="2010-12-31"
+                             title="La fecha debe estar entre el 1 de enero de 1940 y el 31 de diciembre de 2010.">
+                      <div class="invalid-feedback"></div>
+                    </div>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="mb-4">
+                <legend class="fs-5 border-bottom pb-1">Tu inscripción</legend>
+
+                <div class="mb-3">
+                  <label for="modalidad" class="form-label">Modalidad *</label>
+                  <select id="modalidad" name="modalidad" class="form-select" required>
+                    <option value="">Elige una modalidad</option>
+                    <option value="presencial">Presencial</option>
+                    <option value="online">En línea</option>
+                  </select>
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="mb-3" role="group" aria-labelledby="etiquetaTaller">
+                  <span id="etiquetaTaller" class="form-label d-block">Taller de la tarde *</span>
+                  <div class="form-check">
+                    <input type="radio" id="tallerHtml" name="taller" value="html-css" class="form-check-input" required>
+                    <label for="tallerHtml" class="form-check-label">HTML y CSS</label>
+                  </div>
+                  <div class="form-check">
+                    <input type="radio" id="tallerJavaScript" name="taller" value="javascript" class="form-check-input" required>
+                    <label for="tallerJavaScript" class="form-check-label">JavaScript</label>
+                  </div>
+                  <div class="form-check">
+                    <input type="radio" id="tallerAccesibilidad" name="taller" value="accesibilidad" class="form-check-input" required>
+                    <label for="tallerAccesibilidad" class="form-check-label">Accesibilidad web</label>
+                  </div>
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="nivel" class="form-label">Nivel de JavaScript: <output id="valorNivel" for="nivel">5</output></label>
+                  <input type="range" id="nivel" name="nivel" class="form-range" min="1" max="10" value="5">
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="mb-3">
+                  <label for="comentarios" class="form-label">Comentarios</label>
+                  <textarea id="comentarios" name="comentarios" class="form-control" rows="3" maxlength="200"
+                            aria-describedby="contador" placeholder="Cuéntanos si necesitas algo para participar."></textarea>
+                  <div class="d-flex justify-content-between">
+                    <div class="invalid-feedback"></div>
+                    <span id="contador" class="form-text" aria-live="polite">0 de 200 caracteres</span>
+                  </div>
+                </div>
+
+                <div class="mb-3">
+                  <div class="form-check">
+                    <input type="checkbox" id="condiciones" name="condiciones" value="si" class="form-check-input" required>
+                    <label for="condiciones" class="form-check-label">Acepto las condiciones de inscripción *</label>
+                  </div>
+                  <div class="invalid-feedback"></div>
+                </div>
+              </fieldset>
+
+              <div class="d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-send" aria-hidden="true"></i> Enviar inscripción</button>
+                <button type="reset" class="btn btn-outline-secondary"><i class="bi bi-eraser" aria-hidden="true"></i> Borrar</button>
+              </div>
+            </form>
+          </div>
+        </section>
+      </div>
+
+      <div class="col-12 col-lg-5">
+        <aside class="card shadow-sm" aria-labelledby="tituloResumen">
+          <div class="card-header"><h2 id="tituloResumen" class="h5 mb-0">Resumen antes de enviar</h2></div>
+          <div class="card-body">
+            <p class="text-body-secondary">Puedes revisar los datos que se enviarían por GET.</p>
+            <button type="button" id="verResumen" class="btn btn-outline-primary mb-3">
+              <i class="bi bi-card-list" aria-hidden="true"></i> Ver resumen
+            </button>
+            <p id="avisoResumen" class="small" aria-live="polite"></p>
+            <ul id="resumen" class="list-group list-group-flush" aria-live="polite"></ul>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-body-tertiary border-top py-3">
+    <div class="container small text-body-secondary">
+      Marcos Lozano Gálvez · DWEC 26/27 · Tarea 8 · Las capturas, la reflexión y las fuentes están en el README.
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
