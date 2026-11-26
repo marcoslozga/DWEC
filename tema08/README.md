@@ -26,7 +26,7 @@ La URL y la tabla muestran los datos. «Repite el correo» no llega porque carec
 
 ### d) Errores junto a los campos
 
-![Mensajes de error en varios campos](capturas/d-ej4-errores.png)
+<img src="capturas/d-ej4-errores.png" alt="Mensajes de error en varios campos" width="700">
 
 Se ven cuatro errores distintos y el campo al que corresponde cada uno.
 
@@ -35,15 +35,6 @@ Se ven cuatro errores distintos y el campo al que corresponde cada uno.
 <img src="capturas/e-ej5-ej6.png" alt="Contador, nivel, correos y resumen" width="700">
 
 El contador, el nivel, la coincidencia de correos y el resumen de `FormData`.
-
-## Reflexión
-
-- JavaScript permite dar mensajes claros junto a cada campo y dirigir el foco al primer error.
-- También permite comprobar relaciones entre valores, como que los correos coincidan.
-- La validación HTML5 detecta errores comunes antes de enviar el formulario.
-- Un usuario puede desactivar las comprobaciones del cliente o enviar otra petición.
-- Por eso el servidor debe volver a validar los datos antes de procesarlos.
-- En un callback flecha, `this` no representa el formulario; uso `e.target`.
 
 ## Fuentes
 
