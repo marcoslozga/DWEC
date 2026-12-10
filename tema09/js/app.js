@@ -18,13 +18,16 @@ function formaAtributo() {
 }
 
 const btnPropiedad = document.querySelector("#btnPropiedad");
+// La segunda asignación sustituye a la primera.
 btnPropiedad.onclick = () => anotar1("propiedad onclick", "primer manejador");
 btnPropiedad.onclick = () => anotar1("propiedad onclick", "segundo manejador");
 
 const btnListener = document.querySelector("#btnListener");
+// Con addEventListener se mantienen los dos eventos.
 btnListener.addEventListener("click", () => anotar1("addEventListener", "primer manejador"));
 btnListener.addEventListener("click", () => anotar1("addEventListener", "segundo manejador"));
 
+// Con once: true el botón solo funciona la primera vez.
 document.querySelector("#btnUnaVez").addEventListener("click", (e) => {
   anotar1("una vez", "Este botón ya no responderá");
   console.log("Elemento pulsado:", e.target, "Botón:", e.currentTarget);
@@ -64,6 +67,7 @@ teclas.addEventListener("keydown", (e) => {
 
 document.querySelector("#soloCifras").addEventListener("keydown", (e) => {
   const aviso = document.querySelector("#aviso2");
+  // Las teclas como borrar o las flechas siguen funcionando.
   if (e.key.length === 1 && !/^[0-9]$/.test(e.key) && !e.ctrlKey && !e.metaKey) {
     e.preventDefault();
     aviso.textContent = `${e.key} no es una cifra: no se escribe.`;
@@ -94,6 +98,7 @@ const pararEnMedio = document.querySelector("#pararEnMedio");
 let ultimoEvento = null;
 
 function anotar3(e, fase) {
+  // Si es un clic nuevo, empieza un registro nuevo.
   if (e !== ultimoEvento) {
     registro3.textContent = "";
     ultimoEvento = e;
@@ -106,7 +111,9 @@ function anotar3(e, fase) {
 
 document.querySelectorAll("#exterior, #medio, #interior").forEach((caja) => {
   caja.addEventListener("click", (e) => {
-    if (verCaptura.checked) anotar3(e, "captura");
+    if (verCaptura.checked) {
+      anotar3(e, "captura");
+    }
   }, true);
   caja.addEventListener("click", (e) => {
     anotar3(e, "burbujeo");
@@ -137,6 +144,7 @@ function crearIdea(texto) {
   boton.type = "button";
   boton.classList.add("btn-close");
   boton.setAttribute("aria-label", "Borrar");
+  // El clic se controla desde la lista, también para las ideas nuevas.
   li.append(span, boton);
   ideas.append(li);
 }
@@ -159,7 +167,9 @@ document.querySelector("#formIdea").addEventListener("submit", (e) => {
 idea.addEventListener("input", () => idea.classList.remove("is-invalid"));
 ideas.addEventListener("click", (e) => {
   const li = e.target.closest("li");
-  if (!li) return;
+  if (li === null) {
+    return;
+  }
   if (e.target.classList.contains("btn-close")) {
     li.remove();
     console.log("Idea borrada");
@@ -178,13 +188,15 @@ const REGLAS = {
   cp: /^(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}$/,
   telefono: /^[6789][0-9]{8}$/,
   matricula: /^[0-9]{4} ?[BCDFGHJKLMNPRSTVWXYZ]{3}$/i,
-  correo: /^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)*\.[a-z]{2,}$/i
+  correo: /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i
 };
 
 document.querySelector("#comprobador").addEventListener("input", (e) => {
   const campo = e.target;
   const regla = REGLAS[campo.id];
-  if (!regla) return;
+  if (!regla) {
+    return;
+  }
   document.querySelector("#patron").textContent = String(regla);
   const valor = campo.value.trim();
   if (valor === "") {
@@ -200,10 +212,15 @@ document.querySelector("#comprobador").addEventListener("input", (e) => {
 document.querySelector("#ocultar").addEventListener("click", () => {
   const texto = document.querySelector("#texto5").value;
   const expresion = /[6789][0-9]{8}/g;
-  const telefonos = texto.match(expresion) || [];
+  // match devuelve null cuando no encuentra ningún teléfono.
+  const coincidencias = texto.match(expresion);
+  let total = 0;
+  if (coincidencias !== null) {
+    total = coincidencias.length;
+  }
   document.querySelector("#resultado5").textContent = texto.replace(expresion, "*********");
-  document.querySelector("#aviso5").textContent = `Teléfonos ocultados: ${telefonos.length}.`;
-  console.log("Teléfonos ocultados:", telefonos.length);
+  document.querySelector("#aviso5").textContent = `Teléfonos ocultados: ${total}.`;
+  console.log("Teléfonos ocultados:", total);
 });
 
 // Ejercicio 6: preferencias con cookies
@@ -218,7 +235,11 @@ function guardarCookie(nombre, valor) {
 function leerCookie(nombre) {
   const comienzo = `${nombre}=`;
   const cookie = document.cookie.split("; ").find((parte) => parte.startsWith(comienzo));
-  return cookie ? decodeURIComponent(cookie.slice(comienzo.length)) : null;
+  if (cookie === undefined) {
+    return null;
+  }
+  // Cogemos todo el valor después del nombre y el signo igual.
+  return decodeURIComponent(cookie.slice(comienzo.length));
 }
 
 function borrarCookie(nombre) {
@@ -231,13 +252,22 @@ function aplicarTema(tema) {
 
 function mostrarPreferencias() {
   const nombre = leerCookie("nombre");
-  const tema = leerCookie("tema") === "oscuro" ? "oscuro" : "claro";
+  let tema = leerCookie("tema");
+  if (tema !== "oscuro") {
+    tema = "claro";
+  }
   aplicarTema(tema);
-  document.querySelector(tema === "oscuro" ? "#temaOscuro" : "#temaClaro").checked = true;
+  if (tema === "oscuro") {
+    document.querySelector("#temaOscuro").checked = true;
+  } else {
+    document.querySelector("#temaClaro").checked = true;
+  }
   nombre6.value = nombre || "";
-  document.querySelector("#saludo").textContent = nombre
-    ? `Hola, ${nombre}. Tu tema es el ${tema}.`
-    : "No hay preferencias guardadas.";
+  if (nombre) {
+    document.querySelector("#saludo").textContent = `Hola, ${nombre}. Tu tema es el ${tema}.`;
+  } else {
+    document.querySelector("#saludo").textContent = "No hay preferencias guardadas.";
+  }
   document.querySelector("#verCookies").textContent = document.cookie || "(vacío)";
   console.log("Preferencias mostradas");
 }
