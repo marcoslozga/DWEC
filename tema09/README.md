@@ -1,40 +1,40 @@
 # Tarea 9 · Laboratorio de eventos
 
-Marcos Lozano Gálvez · 2.º DAW · DWEC · Curso 2026-27
+**Marcos Lozano Gálvez** · 2.º DAW · DWEC · Curso 2026-27
 
-La página reúne seis ejercicios sobre eventos, expresiones regulares y cookies. Para abrirla, se abre la carpeta en Visual Studio Code y se pulsa **Go Live**. La consola del navegador se puede abrir con F12.
+En esta práctica hay seis ejercicios sobre eventos, expresiones regulares y cookies. Para ver la página, abro la carpeta en Visual Studio Code y pulso **Go Live**. La consola se puede abrir con F12.
 
 ## Capturas
 
-### a) Página inicial
+### a) Página al empezar
 
 ![Página inicial del laboratorio](capturas/a-pagina.png)
 
-Aquí se ve la página al cargar, con mi nombre, los seis ejercicios y sin preferencias guardadas.
+Aquí se ve la página al abrirla, con mi nombre arriba y los seis ejercicios. Todavía no hay preferencias guardadas.
 
-### b) Eventos y teclado
+### b) Botones y teclado
 
 ![Botones y teclado](capturas/b-ej1-ej2.png)
 
-El registro muestra las tres formas de añadir eventos y el botón que solo responde una vez. En el teclado se escribió una A con Mayús; al hacer la captura quedó registrada la tecla Shift.
+En la captura se ve lo que escribe cada botón. También escribí una A con Mayús; al hacer la captura, la última tecla que quedó marcada fue Shift.
 
-Con `onclick`, la segunda asignación sustituye a la primera. Con `addEventListener`, los dos manejadores se ejecutan. `e.key` indica el valor de la tecla y `e.code`, la tecla física. `preventDefault()` evita que se escriba una letra en la casilla de cifras.
+Con `onclick` sale una línea porque la segunda asignación sustituye a la primera. Con `addEventListener` salen dos porque se guardan los dos eventos. `e.key` muestra el valor de la tecla y `e.code`, la tecla física. En la casilla de números, `preventDefault()` impide que se escriban letras.
 
-### c) Captura, burbujeo y lista
+### c) Captura, burbujeo y lista de ideas
 
 ![Captura, burbujeo y lista de ideas](capturas/c-ej3-ej4.png)
 
-En la imagen están activados los dos interruptores, se ha pulsado la caja interior y hay una idea nueva tachada.
+Aquí están los dos interruptores activados, el resultado de pulsar en la caja interior y una idea nueva tachada.
 
-La captura va de exterior a medio y luego a interior. El burbujeo empieza en interior y se detiene en medio. `target` es el elemento pulsado y `currentTarget` es la caja que escucha. La lista usa un solo manejador también para las ideas nuevas.
+Primero la captura pasa por exterior, medio e interior. Después empieza el burbujeo desde interior, pero se para en medio. `target` es donde he pulsado y `currentTarget` es la caja que está escuchando. Las ideas nuevas también funcionan porque el clic se controla desde la lista.
 
 ### d) Expresiones regulares
 
 ![Comprobador de expresiones regulares](capturas/d-ej5-regex.png)
 
-Hay tres campos correctos, dos incorrectos y tres teléfonos ocultados. El código postal 99000 falla por la provincia y la matrícula 1234 AEA porque contiene vocales.
+Se ven tres campos correctos, dos incorrectos y los tres teléfonos ocultos. El código postal 99000 no vale porque empieza por 99, y la matrícula 1234 AEA falla porque tiene vocales.
 
-Los símbolos `^` y `$` obligan a comprobar el texto completo. La `g` permite ocultar todos los teléfonos; sin ella solo se sustituye el primero.
+`^` y `$` sirven para comprobar el texto entero. Con la `g` se ocultan todos los teléfonos; si la quitamos, solo se cambia el primero.
 
 ### e) Cookies
 
@@ -42,16 +42,16 @@ Los símbolos `^` y `$` obligan a comprobar el texto completo. La `g` permite oc
 
 Después de guardar mi nombre y el tema oscuro, se recargó la página y siguieron apareciendo el saludo y las cookies.
 
-Las cookies duran 30 días. `max-age` indica la duración en segundos, `path=/` permite usarlas en el sitio y `SameSite=Lax` limita su envío en algunas peticiones de otros sitios. Se borran usando `max-age=0` y el mismo `path`.
+Las cookies duran 30 días. `max-age` marca el tiempo en segundos, `path=/` permite usarlas en el sitio y `SameSite=Lax` limita cuándo se envían desde otros sitios. Para borrarlas se usa `max-age=0` con el mismo `path`.
 
 ## Reflexión
 
-El burbujeo hace que un clic llegue desde una idea hasta la lista.  
-Así, la delegación permite usar un solo manejador también para las ideas nuevas.  
-Esto evita añadir un manejador a cada elemento.  
-La comprobación en el navegador ayuda, pero también hay que validar los datos en el servidor.  
-Una cookie puede guardar una preferencia como el tema de la página.  
-No se deben guardar contraseñas ni datos sensibles en cookies accesibles desde JavaScript.
+El burbujeo hace que el clic de una idea llegue hasta la lista.  
+Gracias a eso, con la delegación se puede usar un solo evento para todas las ideas, incluso las nuevas.  
+Así no hace falta poner un evento en cada una.  
+Comprobar los datos en el navegador viene bien, pero el servidor también tiene que revisarlos.  
+En una cookie guardaría preferencias, como el tema claro u oscuro.  
+No guardaría contraseñas ni datos sensibles en cookies accesibles desde JavaScript.
 
 ## Fuentes
 
