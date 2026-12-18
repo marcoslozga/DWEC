@@ -1,0 +1,53 @@
+TAREA 10 DWEC - CAFETERÍA CON PATRONES
+Marcos Lozano Gálvez
+
+Este ZIP contiene tres versiones de la plantilla original del profesor
+(https://github.com/DRodero/DWEC_2627/tree/main/tema10_plantilla),
+una por ejercicio. Son propuestas para revisar y probar personalmente.
+No hay capturas inventadas ni historial de Git preparado.
+
+No subas este ZIP, LEEME.txt ni las carpetas 01, 02 y 03 al repositorio.
+Solo la carpeta tema10, que irás actualizando.
+
+1. MÓDULOS
+   Copia tema10 de 01-modulos a tu repositorio DWEC.
+   Abre index.html con Live Server. Pulsa F12 y abre Consola.
+   Debe aparecer "app.js cargado como módulo".
+   Escribe crearBebida("cafe") y pulsa Enter. Debe salir ReferenceError.
+   Guarda una captura en tema10/capturas/a-modulos.png.
+   Revisa el código: type="module" e import.
+   Commit: Ejercicio 1 - Cafetería y módulos
+
+2. BEBIDA Y EXTRA
+   Copia los archivos de tema10 de 02-bebida-y-extra encima de los
+   de tu carpeta tema10. Si Windows pregunta, reemplaza archivos.
+   Conserva la captura a-modulos.png.
+   Abre/recarga la página y elige Especial Marcos y Caramelo.
+   Pulsa Añadir al pedido. Comprueba en la consola el mensaje
+   "Añadida: Especial Marcos con caramelo (1.90 €)".
+   La plantilla no pinta el pedido todavía: eso llega en el ejercicio 3.
+   Revisa la clase Especial, su case, conCaramelo y DECORADORES.
+   Commit: Ejercicio 2 - Bebida especial y caramelo
+
+3. OBSERVADORES
+   Copia los archivos de tema10 de 03-observadores encima de tu carpeta
+   tema10. No borres la captura que ya tienes.
+   Recarga Live Server. El pedido debe estar vacío y la firma visible.
+   Añade Especial Marcos sin extras (1,60 €) y otra con caramelo (1,90 €).
+   Total esperado: 3,50 €. Guarda b-especial.png en capturas.
+   Añade una bebida más y elimínala usando su X.
+   Comprueba que lista, contador, total, firma y registro han cambiado.
+   Guarda c-firma.png en capturas. Revisa suscribir, notificar y firmar.
+   Commit: Ejercicio 3 - Observadores y firma
+
+4. README
+   Comprueba que el README muestra las tres imágenes y que sus textos
+   describen tus propias pruebas. Reescribe las explicaciones con tus
+   palabras. Actualiza Uso de IA con lo que de verdad hayas revisado
+   y probado. No dejes la nota de revisión pendiente si ya la hiciste.
+   Commit: Completar README y capturas (si modificas el README después).
+   Pulsa Push origin y comprueba la carpeta tema10 en GitHub.
+
+El profesor pide trabajo propio y capturas hechas en tu equipo.
+Las pruebas de lógica automatizadas se han hecho aquí; falta la
+comprobación visual en tu navegador y tu revisión personal.
