@@ -4,6 +4,7 @@
   · SINGLETON: un solo pedido para toda la página, el que devuelve Pedido.obtener();
   · OBSERVADOR: quien quiera enterarse de los cambios se suscribe, y el pedido le avisa.
   El pedido no sabe nada de la página: en este archivo no hay ni un querySelector.
+  Escribe tu código donde pone TODO y, cuando termines, borra el TODO.
 */
 
 export class Pedido {
@@ -32,11 +33,12 @@ export class Pedido {
   // ============================================================
 
   suscribir(observador) {
-    this.observadores.push(observador);
+    // TODO: guarda la función observador en el array this.observadores (con push).
   }
 
   notificar() {
-    this.observadores.forEach((observador) => observador(this));
+    // TODO: llama a cada observador pasándole el pedido. Con forEach y una flecha:
+    //       this.observadores.forEach((observador) => observador(this));
   }
 
 
